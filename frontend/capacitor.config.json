@@ -1,0 +1,10 @@
+{
+  "appId": "com.railgaddi.app",
+  "appName": "RailGaDDi",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  }
+}

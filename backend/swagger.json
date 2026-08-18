@@ -1,0 +1,94 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "RailGaDDi API",
+    "version": "1.0.0",
+    "description": "Production REST API for RailGaDDi Live Indian Railways Tracking Platform"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000/api",
+      "description": "Development Server"
+    }
+  ],
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "summary": "Register a new user",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "email": { "type": "string" },
+                  "password": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "User created successfully" }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "User login",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": { "type": "string" },
+                  "password": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Logged in successfully" }
+        }
+      }
+    },
+    "/trains/search": {
+      "get": {
+        "summary": "Search trains by query",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "List of matching trains" }
+        }
+      }
+    },
+    "/trains/{trainNumber}/status": {
+      "get": {
+        "summary": "Get real-time train running status",
+        "parameters": [
+          { "name": "trainNumber", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Live status object with map location and schedule timeline" }
+        }
+      }
+    },
+    "/stations/{stationCode}": {
+      "get": {
+        "summary": "Get station information, schedule and weather",
+        "parameters": [
+          { "name": "stationCode", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Station details with facilities and passing trains" }
+        }
+      }
+    }
+  }
+}

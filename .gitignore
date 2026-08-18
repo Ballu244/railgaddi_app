@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.local
+.env.production
+dist/
+build/
+coverage/
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.idea/
+*.apk
+frontend/android/.gradle/
+frontend/android/app/build/
+
